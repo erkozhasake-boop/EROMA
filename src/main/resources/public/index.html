@@ -1,0 +1,79 @@
+<!doctype html><html lang="kk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dárihana — дәріхананы басқару</title><link rel="stylesheet" href="/style.css"></head><body>
+<div id="auth" class="auth"><section class="auth-story"><div class="brand"><b>✚</b> Dárihana<span>ДӘРІХАНА ЖҮЙЕСІ</span></div><div><div class="eyebrow">ӘР БӨЛШЕКТЕ ҚАМҚОРЛЫҚ</div><h1>Сіздің дәріханаңыз.<br>Барлығы бақылауда.</h1><p>Дәрілер, сатылым және қаржы —<br>бір ыңғайлы кеңістікте.</p><div class="auth-tags"><span>✚ Дәрілер есебі</span><span>↗ Ашық қаржы есебі</span></div></div><small>Жұмыс реттелсе, адамдарға уақыт көбейеді.</small></section><section class="auth-panel"><form id="auth-form"><div class="eyebrow">ҚОШ КЕЛДІҢІЗ</div><h2 id="auth-title">Жүйеге кіру</h2><p id="auth-note">Тіркелгі деректерін енгізіңіз</p><label>Логин<input name="user" required autocomplete="username" maxlength="100" placeholder="Логиніңіз"></label><label>Құпиясөз<input name="password" type="password" required autocomplete="current-password" placeholder="Құпиясөзді енгізіңіз"></label><p class="error" id="auth-error" role="alert"></p><button class="primary" id="auth-submit">Кіру →</button><small>Деректер жүйеге кіргеннен кейін ашылады</small></form></section></div>
+
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="sidebar-head">
+      <div class="brand"><b>✚</b> <span class="brand-name">Dárihana<small>ДӘРІХАНАНЫ БАСҚАРУ</small></span></div>
+      <button type="button" id="sidebar-toggle" class="sidebar-toggle" title="Мәзірді жинау/ашу" aria-label="Мәзірді жинау/ашу">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+
+    <div class="nav-caption">ЖҰМЫС КЕҢІСТІГІ</div>
+    <nav>
+      <button data-page="dashboard" title="Шолу">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Шолу</span>
+      </button>
+      <button data-page="medicines" title="Каталог және қойма">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+        <span>Каталог және қойма</span>
+      </button>
+      <button data-page="sales" title="Сатылымдар">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Сатылымдар</span>
+      </button>
+      <button data-page="purchases" title="Сатып алулар">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Сатып алулар</span>
+      </button>
+      <button data-page="expenses" title="Шығындар">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>Шығындар</span>
+      </button>
+      <button data-page="reports" title="Есептер мен пайда">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Есептер мен пайда</span>
+      </button>
+      <button data-page="settings" title="Баптаулар">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Баптаулар</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="avatar">A</div>
+      <div class="user-meta"><strong id="user-name"></strong><small>Әкімші</small></div>
+      <button id="logout" title="Шығу" aria-label="Шығу">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <header><div class="breadcrumb">Жұмыс кеңістігі <span>/</span> <b id="crumb">Шолу</b></div><span id="today" class="date-chip"></span></header>
+    <div id="content"></div>
+    <footer>Dárihana <span>Қамқорлық үшін жасалған. Жұмысқа бейімделген.</span></footer>
+  </main>
+</div>
+
+<dialog id="modal"><form id="edit-form"><div class="modal-head"><h2 id="modal-title"></h2><button type="button" id="close-modal" aria-label="Жабу">×</button></div><div id="fields"></div><p id="form-error" class="error" role="alert"></p><button class="primary" type="submit">Сақтау</button></form></dialog>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+<script src="/design.js"></script>
+<script>
+  (() => {
+    const app = document.getElementById('app');
+    const btn = document.getElementById('sidebar-toggle');
+    if (!app || !btn) return;
+    if (localStorage.getItem('darihana_sidebar_collapsed') === '1') {
+      app.classList.add('sidebar-collapsed');
+    }
+    btn.addEventListener('click', () => {
+      app.classList.toggle('sidebar-collapsed');
+      localStorage.setItem('darihana_sidebar_collapsed', app.classList.contains('sidebar-collapsed') ? '1' : '0');
+    });
+  })();
+</script>
+</body></html>

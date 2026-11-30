@@ -1,0 +1,6 @@
+data/
+build/
+*.jar
+*.zip
+.git/
+tests/
